@@ -128,3 +128,15 @@ func TestStaticRedirectPreservesQuery(t *testing.T) {
 	expect(t, response.Code, http.StatusFound)
 	expect(t, response.Header().Get("Location"), "/translations/?lang=id")
 }
+
+func TestStaticRedirectEscapedDirectory(t *testing.T) {
+	static := NewStatic(http.Dir("."))
+	static.Prefix = "/C# notes"
+	req := httptest.NewRequest(http.MethodGet, "/C%23%20notes?sort=asc", nil)
+	response := httptest.NewRecorder()
+
+	static.ServeHTTP(response, req, http.NotFound)
+
+	expect(t, response.Code, http.StatusFound)
+	expect(t, response.Header().Get("Location"), "/C%23%20notes/?sort=asc")
+}

@@ -68,7 +68,7 @@ func (s *Static) ServeHTTP(rw http.ResponseWriter, r *http.Request, next http.Ha
 			if strings.HasPrefix(r.URL.Path, "//") {
 				r.URL.Path = "/" + strings.TrimLeft(r.URL.Path, "/")
 			}
-			redirectURL := r.URL.Path + "/"
+			redirectURL := r.URL.EscapedPath() + "/"
 			if r.URL.RawQuery != "" {
 				redirectURL += "?" + r.URL.RawQuery
 			}
