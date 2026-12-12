@@ -15,7 +15,7 @@ Se gosta da idéia do [Martini](http://github.com/go-martini/martini), mas acha 
 Idiomas traduzidos:
 * [Deutsch (de_DE)](./README_de_de.md)
 * [Português Brasileiro (pt_BR)](./README_pt_br.md)
-* [简体中文 (zh_cn)](./README_zh_cn.md)
+* [简体中文 (zh_cn)](README_zh_CN.md)
 * [繁體中文 (zh_tw)](./README_zh_tw.md)
 * [日本語 (ja_JP)](./README_ja_JP.md)
 
