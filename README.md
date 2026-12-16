@@ -414,7 +414,7 @@ func reportToSentry(info *negroni.PanicInformation) {
 }
 ```
 
-The middleware simply output the informations on STDOUT by default.
+The middleware simply output the information on STDOUT by default.
 You can customize the output process by using the `SetFormatter()` function.
 
 You can use also the `HTMLPanicFormatter` to display a pretty HTML when a crash occurs.
@@ -494,12 +494,12 @@ will show something like - `[200 18.263µs] - Go-User-Agent/1.1 `
 
 ## Third Party Middleware
 
-Here is a current list of Negroni compatible middlware. Feel free to put up a PR
+Here is a current list of Negroni compatible middleware. Feel free to put up a PR
 linking your middleware if you have built one:
 
 | Middleware                                                                   | Author                                               | Description                                                                                                                     |
 | ---------------------------------------------------------------------------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| [authz](https://github.com/casbin/negroni-authz)                             | [Yang Luo](https://github.com/hsluoyz)               | ACL, RBAC, ABAC Authorization middlware based on [Casbin](https://github.com/casbin/casbin)                                     |
+| [authz](https://github.com/casbin/negroni-authz)                             | [Yang Luo](https://github.com/hsluoyz)               | ACL, RBAC, ABAC Authorization middleware based on [Casbin](https://github.com/casbin/casbin)                                     |
 | [binding](https://github.com/mholt/binding)                                  | [Matt Holt](https://github.com/mholt)                | Data binding from HTTP requests into structs                                                                                    |
 | [cloudwatch](https://github.com/cvillecsteele/negroni-cloudwatch)            | [Colin Steele](https://github.com/cvillecsteele)     | AWS cloudwatch metrics middleware                                                                                               |
 | [cors](https://github.com/rs/cors)                                           | [Olivier Poitrey](https://github.com/rs)             | [Cross Origin Resource Sharing](http://www.w3.org/TR/cors/) (CORS) support                                                      |
