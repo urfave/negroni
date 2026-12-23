@@ -353,6 +353,9 @@ fail to properly send a 500 to the client, as the client has already received
 the HTTP response code. Additionally, an `PanicHandlerFunc` can be attached
 to report 500's to an error reporting service such as Sentry or Airbrake.
 
+A panic with [`http.ErrAbortHandler`](https://pkg.go.dev/net/http#ErrAbortHandler)
+is passed on to the server, which then aborts the response.
+
 Example:
 
 <!-- { "interrupt": true } -->
