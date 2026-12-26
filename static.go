@@ -42,7 +42,10 @@ func (s *Static) ServeHTTP(rw http.ResponseWriter, r *http.Request, next http.Ha
 			return
 		}
 		file = file[len(s.Prefix):]
-		if file != "" && file[0] != '/' {
+		if file == "" {
+			// http.FS expects "/" for the root directory.
+			file = "/"
+		} else if file[0] != '/' {
 			next(rw, r)
 			return
 		}

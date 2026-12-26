@@ -5,6 +5,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"testing"
+	"testing/fstest"
 )
 
 func TestStatic(t *testing.T) {
@@ -110,6 +111,18 @@ func TestStaticOptionsPrefix(t *testing.T) {
 
 	n.ServeHTTP(response, req)
 	expect(t, response.Code, http.StatusOK)
+}
+
+func TestStaticRedirectPrefixWithHTTPFS(t *testing.T) {
+	static := NewStatic(http.FS(fstest.MapFS{
+		"index.html": {Data: []byte("home")},
+	}))
+	static.Prefix = "/docs"
+	response := httptest.NewRecorder()
+	static.ServeHTTP(response, httptest.NewRequest("GET", "/docs?lang=en", nil), http.NotFound)
+
+	expect(t, response.Code, http.StatusFound)
+	expect(t, response.Header().Get("Location"), "/docs/?lang=en")
 }
 
 func TestStaticRedirectPreservesQuery(t *testing.T) {
