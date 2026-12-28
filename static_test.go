@@ -140,3 +140,26 @@ func TestStaticRedirectEscapedDirectory(t *testing.T) {
 	expect(t, response.Code, http.StatusFound)
 	expect(t, response.Header().Get("Location"), "/C%23%20notes/?sort=asc")
 }
+
+func TestStaticOptionsPrefixTrailingSlash(t *testing.T) {
+	for _, prefix := range []string{"/public/", "/"} {
+		static := NewStatic(http.Dir("."))
+		static.Prefix = prefix
+		path := prefix + "negroni.go"
+		if prefix == "/" {
+			path = "/negroni.go"
+		}
+		req := httptest.NewRequest(http.MethodGet, path, nil)
+		response := httptest.NewRecorder()
+		nextCalled := false
+		static.ServeHTTP(response, req, func(http.ResponseWriter, *http.Request) {
+			nextCalled = true
+		})
+		if nextCalled {
+			t.Errorf("Prefix %q: next handler called for %q, want file served", prefix, path)
+		}
+		if response.Code != http.StatusOK {
+			t.Errorf("Prefix %q: status = %d, want %d", prefix, response.Code, http.StatusOK)
+		}
+	}
+}

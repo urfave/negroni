@@ -35,13 +35,18 @@ func (s *Static) ServeHTTP(rw http.ResponseWriter, r *http.Request, next http.Ha
 		return
 	}
 	file := r.URL.Path
-	// if we have a prefix, filter requests by stripping the prefix
-	if s.Prefix != "" {
-		if !strings.HasPrefix(file, s.Prefix) {
+	// if we have a prefix, filter requests by stripping the prefix.
+	// A trailing slash on the prefix ("/public/", or "/" for the root)
+	// must not change which requests match: without trimming it, the
+	// stripped path loses its leading slash and every file request
+	// falls through to the next handler.
+	prefix := strings.TrimRight(s.Prefix, "/")
+	if prefix != "" {
+		if !strings.HasPrefix(file, prefix) {
 			next(rw, r)
 			return
 		}
-		file = file[len(s.Prefix):]
+		file = file[len(prefix):]
 		if file != "" && file[0] != '/' {
 			next(rw, r)
 			return
