@@ -484,6 +484,22 @@ Will print a log similar to:
 
 on each request.
 
+By default, `NewLogger` writes to standard output. To append request logs to a
+file, import `log` and `os`. Replace `n.Use(negroni.NewLogger())` in the example
+above with a logger that writes to `requests.log`.
+
+```go
+file, err := os.OpenFile("requests.log", os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0600)
+if err != nil {
+  log.Fatal(err)
+}
+defer file.Close()
+
+l := negroni.NewLogger()
+l.ALogger = log.New(file, "[negroni] ", 0)
+n.Use(l)
+```
+
 You can also set your own log format by calling the `SetFormat` function. The format is a template string with fields as mentioned in the `LoggerEntry` struct. So, as an example -
 
 ```go
