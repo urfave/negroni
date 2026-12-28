@@ -182,6 +182,13 @@ func (w *recoveryWriter) Write(b []byte) (int, error) {
 func (rec *Recovery) ServeHTTP(rw http.ResponseWriter, r *http.Request, next http.HandlerFunc) {
 	defer func() {
 		if err := recover(); err != nil {
+			// http.ErrAbortHandler is not a failure but asks net/http to abort the
+			// response. Pass it on, or the client takes a truncated response for a
+			// complete one.
+			if err == http.ErrAbortHandler {
+				panic(err)
+			}
+
 			stackSize := rec.StackSize
 			if stackSize < 0 {
 				stackSize = 1024 * 8
