@@ -317,3 +317,36 @@ func TestResponseWriterWithReadFrom(t *testing.T) {
 	expect(t, mrw.Body.String(), writeString)
 	expect(t, mrw.writtenStr, writeString)
 }
+
+type closeNotifyOnlyResponse struct {
+	header http.Header
+	closed chan bool
+}
+
+func (r *closeNotifyOnlyResponse) Header() http.Header {
+	if r.header == nil {
+		r.header = make(http.Header)
+	}
+	return r.header
+}
+func (r *closeNotifyOnlyResponse) Write(buf []byte) (int, error) { return len(buf), nil }
+func (r *closeNotifyOnlyResponse) WriteHeader(code int)          {}
+func (r *closeNotifyOnlyResponse) CloseNotify() <-chan bool      { return r.closed }
+
+func TestResponseWriterCloseNotifyOnly(t *testing.T) {
+	rec := &closeNotifyOnlyResponse{closed: make(chan bool, 1)}
+	rw := NewResponseWriter(rec)
+
+	notifier, ok := rw.(http.CloseNotifier)
+	expect(t, ok, true)
+	if ok {
+		rec.closed <- true
+		select {
+		case <-notifier.CloseNotify():
+		case <-time.After(time.Second):
+			t.Error("CloseNotify channel did not deliver")
+		}
+	}
+	_, ok = rw.(http.Flusher)
+	expect(t, ok, false)
+}
