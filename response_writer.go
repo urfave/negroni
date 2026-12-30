@@ -49,6 +49,16 @@ func (rw *responseWriter) WriteHeader(s int) {
 	}
 
 	rw.pendingStatus = s
+
+	// Informational responses (other than Switching Protocols) are not the
+	// final response: pass them through without running the Before funcs,
+	// which must run once, just before the final header is written.
+	if s >= http.StatusContinue && s < http.StatusOK && s != http.StatusSwitchingProtocols {
+		rw.status = s
+		rw.ResponseWriter.WriteHeader(s)
+		return
+	}
+
 	rw.callBefore()
 
 	// Any of the rw.beforeFuncs may have written a header,
