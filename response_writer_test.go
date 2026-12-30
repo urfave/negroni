@@ -350,3 +350,21 @@ func TestResponseWriterCloseNotifyOnly(t *testing.T) {
 	_, ok = rw.(http.Flusher)
 	expect(t, ok, false)
 }
+
+func TestResponseWriterBeforeNotCalledForEarlyHints(t *testing.T) {
+	rec := httptest.NewRecorder()
+	rw := NewResponseWriter(rec)
+	calls := 0
+	rw.Before(func(ResponseWriter) {
+		calls++
+	})
+
+	rw.WriteHeader(http.StatusEarlyHints)
+	expect(t, calls, 0)
+	expect(t, rw.Written(), false)
+
+	rw.WriteHeader(http.StatusCreated)
+	expect(t, calls, 1)
+	expect(t, rw.Status(), http.StatusCreated)
+	expect(t, rw.Written(), true)
+}
