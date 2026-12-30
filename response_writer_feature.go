@@ -27,7 +27,11 @@ func (f flusherFeature) Flush() {
 }
 
 func (f hijackerFeature) Hijack() (net.Conn, *bufio.ReadWriter, error) {
-	return f.ResponseWriter.(http.Hijacker).Hijack()
+	conn, rw, err := f.ResponseWriter.(http.Hijacker).Hijack()
+	if err == nil {
+		f.hijacked = true
+	}
+	return conn, rw, err
 }
 
 func (f closeNotifierFeature) CloseNotify() <-chan bool {
