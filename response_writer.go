@@ -41,6 +41,7 @@ type responseWriter struct {
 	size           int
 	beforeFuncs    []beforeFunc
 	callingBefores bool
+	hijacked       bool
 }
 
 func (rw *responseWriter) WriteHeader(s int) {
@@ -112,7 +113,9 @@ func (rw *responseWriter) Size() int {
 }
 
 func (rw *responseWriter) Written() bool {
-	return rw.status >= http.StatusOK || rw.status == http.StatusSwitchingProtocols // treat all 1xx codes aside from SwitchingProtocols as non-terminal
+	// A hijacked connection is committed too: the handler owns it now, so
+	// middleware must not try to write a status or body onto it anymore.
+	return rw.hijacked || rw.status >= http.StatusOK || rw.status == http.StatusSwitchingProtocols // treat all 1xx codes aside from SwitchingProtocols as non-terminal
 }
 
 func (rw *responseWriter) Before(before func(ResponseWriter)) {

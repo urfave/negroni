@@ -213,6 +213,9 @@ func TestResponseWriterHijack(t *testing.T) {
 		t.Error(err)
 	}
 	expect(t, hijackable.Hijacked, true)
+	// The connection is committed once hijacked, even though no status
+	// was written through the wrapper.
+	expect(t, rw.Written(), true)
 }
 
 func TestResponseWriteHijackNotOK(t *testing.T) {
