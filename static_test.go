@@ -153,3 +153,17 @@ func TestStaticRedirectEscapedDirectory(t *testing.T) {
 	expect(t, response.Code, http.StatusFound)
 	expect(t, response.Header().Get("Location"), "/C%23%20notes/?sort=asc")
 }
+
+func TestStaticServesDirectoryIndexFromFS(t *testing.T) {
+	static := NewStatic(http.FS(fstest.MapFS{
+		"docs/index.html": {Data: []byte("docs index")},
+	}))
+
+	for _, prefix := range []string{"", "/public"} {
+		static.Prefix = prefix
+		response := httptest.NewRecorder()
+		static.ServeHTTP(response, httptest.NewRequest("GET", prefix+"/docs/", nil), http.NotFound)
+		expect(t, response.Code, http.StatusOK)
+		expect(t, response.Body.String(), "docs index")
+	}
+}
