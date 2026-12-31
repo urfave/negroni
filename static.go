@@ -50,6 +50,8 @@ func (s *Static) ServeHTTP(rw http.ResponseWriter, r *http.Request, next http.Ha
 			return
 		}
 	}
+	// http.FS does not accept a trailing slash, unlike http.Dir.
+	file = path.Clean(file)
 	f, err := s.Dir.Open(file)
 	if err != nil {
 		// discard the error?
