@@ -95,8 +95,8 @@ http.ListenAndServe(":3001", n)
 L'instance `negroni.Classic()` propose par défaut trois middlewares qui seront utiles à la plupart
 des applications:
 
-* [`negroni.Recovery`](#recovery) - Récupère des appels à `panic`.
-* [`negroni.Logger`](#logger) - Journalise les requêtes et les réponses.
+* [`negroni.Recovery`](#recupération-recovery) - Récupère des appels à `panic`.
+* [`negroni.Logger`](#journalisation-logger) - Journalise les requêtes et les réponses.
 * [`negroni.Static`](#static) - Sers les fichiers statiques présents dans le dossier "public".
 
 Elle offre un démarrage aisé sans recourir à la configuration pour utiliser quelques-unes des fonctions les plus utiles de Negroni.
@@ -181,7 +181,7 @@ func main() {
 Si aucune adresse n'est renseignée, la variable d'environnement `PORT` est utilisée.
 Si cette dernière n'est pas définie, l'adresse par défaut est utilisée.
 Pour une description détaillée, veuillez-vous référer à la documentation de la méthode
-[Run]((https://godoc.org/github.com/urfave/negroni/v3#Negroni.Run).
+[Run](https://godoc.org/github.com/urfave/negroni/v3#Negroni.Run).
 
 De manière générale, vous voudrez vous servir de la librairie `net/http` et utiliser `negroni`
 comme un simple `Handler` pour plus de flexibilité.
